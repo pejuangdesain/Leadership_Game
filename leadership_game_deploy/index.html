@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Office Leadership Journey — Interactive Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body data-device="desktop">
+  <div class="app-shell">
+    <!-- Pure Full-Bleed Responsive Stage Container (Zero Top HUD Bar) -->
+    <main class="viewport-wrap" id="viewportWrap">
+      <div class="stage-canvas" id="stageCanvas">
+
+        <!-- ==================== LAYER 1: BACKGROUNDS ==================== -->
+        <div class="bg-layer" id="bgLayer">
+          <img class="bg-img bg-question" id="bgQuestion" src="assets/bg/BG lvl 1 question.jpg" alt="Latar Rintangan" />
+          <img class="bg-img bg-answer" id="bgAnswer" src="assets/bg/BG lvl 1 answer.jpg" alt="Latar Teratasi" />
+        </div>
+
+        <!-- Mobile-only Architectural Floor Divider & Clean Answer Tray (Exact Figma 720x1280) -->
+        <div class="mobile-floor-divider" aria-hidden="true"></div>
+        <div class="mobile-answer-tray" aria-hidden="true"></div>
+
+        <!-- ==================== LAYER 2: CHARACTER ACTOR + POWER-UP ==================== -->
+        <div class="character-layer" id="characterLayer">
+          <div class="character-shadow" id="characterShadow"></div>
+          <div class="character-actor" id="characterActor"></div>
+          <!-- GPU-Optimized Power-Up Vortex anchored on character -->
+          <div class="powerup-layer" id="powerupLayer" aria-hidden="true"></div>
+        </div>
+
+        <!-- ==================== LAYER 3: EVOLUTION FLASH ==================== -->
+        <div class="evolution-flash" id="evolutionFlash" aria-hidden="true"></div>
+
+        <!-- ==================== LAYER 4: DROP ZONE ==================== -->
+        <div class="drop-zone hidden" id="dropZone" role="region" aria-label="Area Drop Jawaban">
+          <div class="drop-zone-box" id="dropZoneBox">
+            <p class="drop-zone-label" id="dropZoneText">DROP ANSWER HERE</p>
+          </div>
+        </div>
+
+        <!-- ==================== LAYER 5: FLOATING STATUS BANNER ==================== -->
+        <div class="status-banner hidden" id="statusBanner" aria-live="polite">
+          <div class="status-title" id="statusTitle">Great Decision</div>
+        </div>
+
+        <!-- ==================== LAYER 6: TOP QUESTION CARD ==================== -->
+        <div class="question-wrap hidden" id="questionWrap">
+          <!-- Desktop & Tablet Figma Stationery Clipboard -->
+          <img class="question-bg-svg question-bg-wide" src="assets/ui/question_card.svg" width="1818.87" height="248.841" alt="" draggable="false" />
+
+          <!-- Mobile Portrait Exact Figma Clipboard (672x184, 2px aligned outline & flush golden curl) -->
+          <svg class="question-bg-svg question-bg-mobile" viewBox="0 0 672 184" width="672" height="184" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="mqCurlGrad" x1="618" y1="138" x2="670" y2="182" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDF2CF" />
+                <stop offset="48%" stop-color="#F6CE6B" />
+                <stop offset="100%" stop-color="#D4952A" />
+              </linearGradient>
+              <linearGradient id="mqClipGrad" x1="290" y1="2" x2="382" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FCE08B" />
+                <stop offset="55%" stop-color="#E7B343" />
+                <stop offset="100%" stop-color="#C88B22" />
+              </linearGradient>
+            </defs>
+            <!-- Tilted Navy Backing Board -->
+            <rect x="6" y="21" width="660" height="156" rx="18" transform="rotate(-1.05 336 99)" fill="#2E466D" stroke="#2E466D" stroke-width="2" />
+            <!-- Main Cream Paper Sheet (2px center stroke inside 672x184, bottom-right flush with curl) -->
+            <path d="M19 25 H653 C662.941 25 671 33.0589 671 43 V131 C671 131 651 153 637 166 C625 177 616 183 616 183 H19 C9.05887 183 1 174.941 1 165 V43 C1 33.0589 9.05887 25 19 25 Z" fill="#FEF8F3" stroke="#2E466D" stroke-width="2" stroke-linejoin="round" />
+            <!-- Under-curl Golden Backing Corner (flush 0px with outer 671,183 edge) -->
+            <path d="M671 131 V165 C671 174.941 662.941 183 653 183 H616 C633 177 658 153 671 131 Z" fill="#F2BE54" stroke="#2E466D" stroke-width="2" stroke-linejoin="round" />
+            <!-- Lifted Paper Curl Highlight Flap -->
+            <path d="M616 183 C629 175 634 157 639 151 C645 144 657 148 671 131 C664 156 643 176 616 183 Z" fill="url(#mqCurlGrad)" stroke="#C68723" stroke-width="2" stroke-linejoin="round" />
+            <!-- Centered Top Golden Clipboard Clip -->
+            <path d="M312 14 C312 6.82 317.82 1 325 1 H347 C354.18 1 360 6.82 360 14 V18 H382 C386.418 18 390 21.5817 390 26 V32 C390 36.4183 386.418 40 382 40 H290 C285.582 40 282 36.4183 282 32 V26 C282 21.5817 285.582 18 290 18 H312 V14 Z" fill="url(#mqClipGrad)" stroke="#2E466D" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="336" cy="14" r="5" fill="#FEF8F3" stroke="#2E466D" stroke-width="2" />
+          </svg>
+
+          <p class="question-text" id="questionText">
+            Troli kardus menghalangi jalur utama lobi kantor meski bukan tugas divisimu. Apa langkahmu?
+          </p>
+        </div>
+
+        <!-- ==================== LAYER 7: BOTTOM ANSWER CARDS ==================== -->
+        <div class="answers-wrap hidden" id="answersWrap">
+          <div class="answer-card answer-left" id="answerCard0" data-slot="0" tabindex="0" role="button">
+            <img class="answer-bg-svg" src="assets/ui/answer_card.svg" width="769.391" height="202.13" alt="" draggable="false" />
+            <p class="answer-text" id="answerText0"></p>
+          </div>
+          <div class="answer-card answer-right" id="answerCard1" data-slot="1" tabindex="0" role="button">
+            <img class="answer-bg-svg" src="assets/ui/answer_card.svg" width="769.391" height="202.13" alt="" draggable="false" />
+            <p class="answer-text" id="answerText1"></p>
+          </div>
+        </div>
+
+        <!-- ==================== LAYER 8: DRAG GHOST WITH GRABBING HAND ==================== -->
+        <div class="drag-ghost hidden" id="dragGhost" aria-hidden="true">
+          <svg class="drag-hand-icon" viewBox="0 0 48 48" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.5 23.5V11.2C16.5 9.6 17.7 8.4 19.2 8.4C20.7 8.4 21.9 9.6 21.9 11.2V19.2M21.9 19.2V8.8C21.9 7.2 23.1 6 24.6 6C26.1 6 27.3 7.2 27.3 8.8V19.4M27.3 19.4V10.6C27.3 9 28.5 7.8 30 7.8C31.5 7.8 32.7 9 32.7 10.6V20.5M32.7 20.5V14.2C32.7 12.7 33.9 11.5 35.3 11.5C36.8 11.5 38 12.7 38 14.2V27.6C38 35.2 32.6 41 25.2 41H22.2C17.4 41 13.8 37.9 11.8 33.4L8.7 26.2C8 24.7 8.6 22.9 10.1 22.1C11.6 21.3 13.5 21.9 14.4 23.4L16.5 26.8V23.5Z" fill="#FFFFFF" stroke="#181818" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="21.5" y1="26" x2="21.5" y2="33" stroke="#181818" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="26.2" y1="25.5" x2="26.2" y2="33" stroke="#181818" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="30.8" y1="26.5" x2="30.8" y2="33" stroke="#181818" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <p class="drag-ghost-text" id="dragGhostText"></p>
+        </div>
+
+        <!-- ==================== LAYER 9: SMOOTH STAGE CURTAIN ==================== -->
+        <div class="stage-curtain" id="stageCurtain" aria-hidden="true">
+          <div class="curtain-pill" id="curtainPill">Tahap 1 — Troli Kardus</div>
+        </div>
+
+        <!-- ====================================================================== -->
+        <!-- SCREEN 1: CASE SUMMARY (Exact Figma Match — Paper Stationery Style)    -->
+        <!-- ====================================================================== -->
+        <section class="figma-screen" id="caseSummaryScreen" aria-label="Case Summary">
+          <div class="screen-bg-blur">
+            <img src="assets/bg/BG lvl 1 answer.jpg" alt="" draggable="false" />
+          </div>
+          <div class="paper-board-wrap">
+            <div class="paper-backing" aria-hidden="true"></div>
+            <div class="paper-sheet">
+              <div class="paper-title-pill">CASE SUMMARY</div>
+
+              <div class="case-body">
+                <p>
+                  Sebagai seorang pemimpin yang sedang berkembang, Anda akan menghadapi serangkaian situasi sehari-hari di tempat kerja.
+                </p>
+                <p>
+                  Tinjau setiap skenario dengan cermat dan pilih keputusan yang paling mencerminkan kepemimpinan yang kuat, kolaborasi, dan akuntabilitas.
+                </p>
+              </div>
+
+              <div class="paper-footer">
+                <button class="gold-cta" id="btnCaseNext" type="button">NEXT</button>
+              </div>
+
+              <!-- Flush Golden Bottom-Right Corner Curl -->
+              <svg class="paper-curl" viewBox="0 0 88 88" width="88" height="88" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="curlG1" x1="22" y1="22" x2="86" y2="86" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFF5D4" />
+                    <stop offset="52%" stop-color="#F6CE6B" />
+                    <stop offset="100%" stop-color="#D4952A" />
+                  </linearGradient>
+                </defs>
+                <path d="M87 10 V64 C87 76.7025 76.7025 87 64 87 H10 C34 78 68 46 87 10 Z" fill="#F2BE54" stroke="#2E466D" stroke-width="2" stroke-linejoin="round" />
+                <path d="M10 87 C28 77 35 50 43 42 C51 34 68 38 87 10 C76 47 47 76 10 87 Z" fill="url(#curlG1)" stroke="#C68723" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================== -->
+        <!-- SCREEN 2: HOW TO PLAY (Exact Figma Match — 3 Dark-Navy Step Cards)     -->
+        <!-- ====================================================================== -->
+        <section class="figma-screen hidden" id="howToPlayScreen" aria-label="How To Play">
+          <div class="screen-bg-blur">
+            <img src="assets/bg/BG lvl 1 answer.jpg" alt="" draggable="false" />
+          </div>
+          <div class="paper-board-wrap paper-board-htp">
+            <div class="paper-backing" aria-hidden="true"></div>
+            <div class="paper-sheet">
+              <div class="paper-title-pill">HOW TO PLAY</div>
+
+              <div class="htp-grid">
+                <!-- Step 1: Read the Scenario (Exact Figma Match) -->
+                <article class="htp-card">
+                  <h3 class="htp-card-title">Read the Scenario</h3>
+                  <div class="htp-visual htp-visual-1">
+                    <img class="htp-mini-bg" src="assets/bg/BG lvl 1 answer.jpg" alt="" draggable="false" />
+                    <div class="htp-mini-wash" aria-hidden="true"></div>
+                    <div class="htp-mini-qcard">
+                      <span>Workplace challenge appears here.<br />What is your best leadership move?</span>
+                    </div>
+                    <div class="htp-mini-char htp-mini-char-1" id="htpMiniChar1"></div>
+                  </div>
+                  <p class="htp-card-desc">
+                    Read the workplace challenge displayed on the clipboard card at the top.
+                  </p>
+                </article>
+
+                <!-- Step 2: Drag & Drop Answer (Exact Figma Match) -->
+                <article class="htp-card">
+                  <h3 class="htp-card-title">Drag &amp; Drop Answer</h3>
+                  <div class="htp-visual htp-visual-2">
+                    <img class="htp-mini-bg" src="assets/bg/BG lvl 1 answer.jpg" alt="" draggable="false" />
+                    <div class="htp-mini-wash" aria-hidden="true"></div>
+                    <div class="htp-mini-drop">DROP ANSWER<br />HERE</div>
+                    <div class="htp-mini-opt htp-mini-opt-a">Answer Option A</div>
+                    <div class="htp-mini-opt htp-mini-opt-b">Answer Option B</div>
+                    <div class="htp-mini-drag-card">
+                      <span>Answer Option A</span>
+                      <svg class="htp-mini-hand" viewBox="0 0 48 48" width="22" height="22" fill="none">
+                        <path d="M16.5 23.5V11.2C16.5 9.6 17.7 8.4 19.2 8.4C20.7 8.4 21.9 9.6 21.9 11.2V19.2M21.9 19.2V8.8C21.9 7.2 23.1 6 24.6 6C26.1 6 27.3 7.2 27.3 8.8V19.4M27.3 19.4V10.6C27.3 9 28.5 7.8 30 7.8C31.5 7.8 32.7 9 32.7 10.6V20.5M32.7 20.5V14.2C32.7 12.7 33.9 11.5 35.3 11.5C36.8 11.5 38 12.7 38 14.2V27.6C38 35.2 32.6 41 25.2 41H22.2C17.4 41 13.8 37.9 11.8 33.4L8.7 26.2C8 24.7 8.6 22.9 10.1 22.1C11.6 21.3 13.5 21.9 14.4 23.4L16.5 26.8V23.5Z" fill="#FFFFFF" stroke="#181818" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="htp-card-desc">
+                    Drag your chosen answer card into the Drop Zone to lock in your decision.
+                  </p>
+                </article>
+
+                <!-- Step 3: View Feedback (Exact Figma Match — Lv.1 -> Arrow -> Glowing Lv.5) -->
+                <article class="htp-card">
+                  <h3 class="htp-card-title">View Feedback</h3>
+                  <div class="htp-visual htp-visual-3">
+                    <img class="htp-mini-bg" src="assets/bg/BG lvl 1 answer.jpg" alt="" draggable="false" />
+                    <div class="htp-mini-wash" aria-hidden="true"></div>
+                    <div class="htp-mini-char htp-mini-char-before" id="htpMiniChar3Before"></div>
+                    <svg class="htp-mini-evo-arrow" viewBox="0 0 36 32" width="32" height="28" fill="none" aria-hidden="true">
+                      <path d="M4 16 H27 M19 7 L29 16 L19 25" stroke="#1D3557" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <div class="htp-mini-glow" aria-hidden="true"></div>
+                    <div class="htp-mini-char htp-mini-char-after" id="htpMiniChar3After"></div>
+                  </div>
+                  <p class="htp-card-desc">
+                    Great decisions trigger a Power-Up, poor decisions continue as-is.
+                  </p>
+                </article>
+              </div>
+
+              <div class="paper-footer">
+                <button class="gold-cta" id="btnHtpReady" type="button">READY</button>
+              </div>
+
+              <svg class="paper-curl" viewBox="0 0 88 88" width="88" height="88" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="curlG2" x1="22" y1="22" x2="86" y2="86" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFF5D4" />
+                    <stop offset="52%" stop-color="#F6CE6B" />
+                    <stop offset="100%" stop-color="#D4952A" />
+                  </linearGradient>
+                </defs>
+                <path d="M87 10 V64 C87 76.7025 76.7025 87 64 87 H10 C34 78 68 46 87 10 Z" fill="#F2BE54" stroke="#2E466D" stroke-width="2" stroke-linejoin="round" />
+                <path d="M10 87 C28 77 35 50 43 42 C51 34 68 38 87 10 C76 47 47 76 10 87 Z" fill="url(#curlG2)" stroke="#C68723" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================== -->
+        <!-- SCREEN 3: REVIEW SUMMARY (Dynamic Reached Tier Lv.1–11 Character)      -->
+        <!-- ====================================================================== -->
+        <section class="figma-screen hidden" id="reviewSummaryScreen" aria-label="Review Summary">
+          <div class="screen-bg-blur">
+            <img src="assets/bg/BG lvl 10 answer.jpg" alt="" draggable="false" />
+          </div>
+          <div class="paper-board-wrap paper-board-review">
+            <div class="paper-backing" aria-hidden="true"></div>
+            <div class="paper-sheet">
+              <div class="paper-title-pill">REVIEW SUMMARY</div>
+
+              <div class="review-layout">
+                <!-- Left/Top: Dynamic Reached Character Showcase -->
+                <div class="review-char-col">
+                  <div class="review-char-stage">
+                    <div class="review-char-halo" aria-hidden="true"></div>
+                    <div class="review-char-actor" id="reviewCharActor"></div>
+                  </div>
+                  <div class="review-tier-badge" id="reviewTierBadge">Hasil Akhir · Lv.1 Intern</div>
+                </div>
+
+                <!-- Right/Bottom: Copy + Compact Journey Recap -->
+                <div class="review-info-col">
+                  <p class="review-copy">
+                    Anda telah menyelesaikan Perjalanan Kepemimpinan Kantor! Di setiap tantangan tempat kerja, keputusan Anda membentuk cara hambatan diatasi dan bagaimana peran kepemimpinan Anda berkembang.
+                  </p>
+                  <div class="review-score-row">
+                    <span class="review-score-chip" id="reviewScoreChip">Keputusan Tepat: 0 / 10</span>
+                    <span class="review-outfit-chip" id="reviewOutfitChip">Peran: Intern</span>
+                  </div>
+                  <div class="review-recap-strip" id="reviewRecapStrip" aria-label="Ringkasan 10 Tahap"></div>
+                </div>
+              </div>
+
+              <div class="paper-footer review-footer">
+                <button class="gold-cta gold-cta-secondary" id="btnReviewPlayAgain" type="button">PLAY AGAIN</button>
+                <button class="gold-cta" id="btnReviewFinish" type="button">FINISH</button>
+              </div>
+
+              <svg class="paper-curl" viewBox="0 0 88 88" width="88" height="88" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="curlG3" x1="22" y1="22" x2="86" y2="86" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFF5D4" />
+                    <stop offset="52%" stop-color="#F6CE6B" />
+                    <stop offset="100%" stop-color="#D4952A" />
+                  </linearGradient>
+                </defs>
+                <path d="M87 10 V64 C87 76.7025 76.7025 87 64 87 H10 C34 78 68 46 87 10 Z" fill="#F2BE54" stroke="#2E466D" stroke-width="2" stroke-linejoin="round" />
+                <path d="M10 87 C28 77 35 50 43 42 C51 34 68 38 87 10 C76 47 47 76 10 87 Z" fill="url(#curlG3)" stroke="#C68723" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Unobtrusive Floating Device Preview Pill (Outside Game Canvas, Collapsible) -->
+    <aside class="device-dock" id="deviceDock" aria-label="Pengaturan Preview Layar">
+      <div class="dock-expanded" id="dockExpanded">
+        <div class="dock-group" role="group" aria-label="Pilih Viewport">
+          <button class="dock-btn active" data-mode="auto" type="button" title="Otomatis mengikuti ukuran layar">Auto</button>
+          <button class="dock-btn" data-mode="desktop" type="button" title="Desktop 1920×1080">Desktop</button>
+          <button class="dock-btn" data-mode="tablet" type="button" title="Tablet Landscape 1366×1024">Tablet</button>
+          <button class="dock-btn" data-mode="mobile" type="button" title="Mobile Portrait 720×1280">Mobile</button>
+        </div>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <button class="dock-icon-btn" id="btnSound" type="button" title="Toggle Suara">🔊</button>
+        <button class="dock-icon-btn" id="btnRestart" type="button" title="Mulai Ulang">↻</button>
+        <button class="dock-icon-btn dock-hide-btn" id="btnHideDock" type="button" title="Sembunyikan toolbar">×</button>
+      </div>
+      <button class="dock-mini-toggle hidden" id="btnShowDock" type="button" title="Tampilkan pengatur layar (Desktop / Tablet / Mobile)">⚙</button>
+    </aside>
+  </div>
+
+  <!-- Bundled Game Data & Assets (Zero CORS, Works Offline & via Local Server) -->
+  <script src="data/characters.js?v=3"></script>
+  <script src="data/characters_front.js?v=3"></script>
+  <script src="data/powerup_svg.js?v=3"></script>
+  <script src="data/levels.js?v=3"></script>
+  <script src="game.js?v=3"></script>
+</body>
+</html>
